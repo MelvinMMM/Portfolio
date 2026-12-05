@@ -9,7 +9,9 @@
     <link rel="stylesheet" href="../css/detailprojets.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
-    <link rel="icon" type="Image/png" href="../img/logo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" href="../favicon.png">
 </head>
 
 <body>
@@ -17,17 +19,17 @@
     <header class="site-header" role="banner">
         <div class="container header-inner">
             <a class="brand" href="../index.html">
-                <img src="../img/logo.png" alt="Logo Melvin Mateta" class="brand-logo">
+                <img src="../img/logo.png" alt="" aria-hidden="true" class="brand-logo">
                 <span class="brand-name">Melvin Mateta</span>
             </a>
-            <button class="burger" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="main-nav">
+            <button type="button" class="burger" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="main-nav">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
             <nav class="nav" id="main-nav" aria-label="Navigation principale">
                 <a class="nav-link" href="../projets.html">Projets</a>
-                <a class="nav-link" href="../apropos.html">A propos</a>
+                <a class="nav-link" href="../apropos.html">À propos</a>
             </nav>
         </div>
     </header>
@@ -81,7 +83,7 @@
 
             <div class="project-image audio-card">
                 <img src="../img/tcta/screen2.png" alt="Waveform Thème Introduction">
-                <audio controls>
+                <audio controls aria-label="Écouter la piste instrumentale : Thème d'introduction – "Let's Start"">
                     <source src="../music/je sais pas trop... 204.mp3" type="audio/mp3">
                     Votre navigateur ne supporte pas l'élément audio.
                 </audio>
@@ -91,7 +93,7 @@
         <section class="project-video-wrapper">
             <div class="project-image audio-card">
                 <img src="../img/tcta/screen3.png" alt="Waveform Thème Mini Boss Monsters">
-                <audio controls>
+                <audio controls aria-label="Écouter la piste instrumentale : Thème de combat – "Mini Boss (Monsters)"">
                     <source src="../music/je sais pas trop... 226.mp3" type="audio/mp3">
                     Votre navigateur ne supporte pas l'élément audio.
                 </audio>
@@ -120,7 +122,7 @@
 
             <div class="project-image audio-card">
                 <img src="../img/tcta/screen4.png" alt="Waveform Thème Mini Boss Soldats">
-                <audio controls>
+                <audio controls aria-label="Écouter la piste instrumentale : Thème de combat – "Mini Boss (Soldats)"">
                     <source src="../music/je sais pas trop... 227.mp3" type="audio/mp3">
                     Votre navigateur ne supporte pas l'élément audio.
                 </audio>
@@ -130,7 +132,7 @@
         <section class="project-video-wrapper">
             <div class="project-image audio-card">
                 <img src="../img/tcta/screen5.png" alt="Waveform Thème Boss Final">
-                <audio controls>
+                <audio controls aria-label="Écouter la piste instrumentale : Thème de Boss Final – "Jack Harrington"">
                     <source src="../music/je sais pas trop... 205 normal ver.mp3" type="audio/mp3">
                     Votre navigateur ne supporte pas l'élément audio.
                 </audio>
@@ -160,11 +162,21 @@
         <section class="see-more container">
             <h2 class="section-title">Voir d'autres projets</h2>
             <div class="see-more-wrapper">
-                <button class="nav-arrow left" id="prevBtn" aria-label="Projet précédent">
-                    <i class="fas fa-chevron-left"></i>
+                <button type="button" class="nav-arrow left" id="prevBtn" aria-label="Projet précédent">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
                 </button>
 
                 <div class="see-more-grid scroll-container" id="projectScroll">
+
+                    <a href="detailsodio.html" class="project-preview">
+                        <div class="preview-image">
+                            <img src="../img/sodio/parametre.png" alt="Sodio (Sonic-Audio)">
+                        </div>
+                        <div class="preview-info">
+                            <h3>Sodio (Sonic-Audio)</h3>
+                            <span>Dictée vocale STT hybride Whisper GPU &amp; Gemini</span>
+                        </div>
+                    </a>
 
                     <a href="detailcalculatrice.html" class="project-preview">
                         <div class="preview-image">
@@ -186,8 +198,8 @@
                         </div>
                     </a>
                 </div>
-                <button class="nav-arrow right" id="nextBtn" aria-label="Projet suivant">
-                    <i class="fas fa-chevron-right"></i>
+                <button type="button" class="nav-arrow right" id="nextBtn" aria-label="Projet suivant">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
                 </button>
             </div>
         </section>
@@ -232,6 +244,9 @@
                     </svg>
                 </a>
             </div>
+            <nav class="footer-links" aria-label="Liens de pied de page">
+                <a href="../plan-du-site.html">Plan du site</a>
+            </nav>
             <p>© 2026 Melvin Mateta — Portfolio</p>
         </div>
     </footer>

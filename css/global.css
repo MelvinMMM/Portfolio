@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Playwrite+CA:wght@100..400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
 
 *,
@@ -8,7 +8,7 @@
 }
 
 :root {
-  /* Fond & Structure */
+
   --bg-0: #030612;
   --bg-1: #071734;
   --bg-modal: #050f23;
@@ -16,25 +16,18 @@
   --glass: rgba(255, 255, 255, 0.04);
   --radius: 12px;
 
-  /* Typographie & Couleurs de texte */
   --text-main: #e8faff;
   --text-pure: #ffffff;
   --text-dark: #031018;
   --text-muted-blue: #c4d7e5;
-  --muted: rgba(255, 255, 255, 0.75);
+  --muted: rgba(255, 255, 255, 0.78);
 
-  /* Accents & Gradients */
   --accent: #57e6ff;
   --accent-light: #67cfff;
-  --gradient-cta: linear-gradient(90deg, var(--accent), var(--accent-light));
-
-  /* Bordures standard */
-  --border-subtle: rgba(255, 255, 255, 0.05);
 }
 
 .container {
   max-width: 1200px;
-  margin-left: 0;
   margin: 0 auto;
   padding: 0;
 }
@@ -47,11 +40,6 @@
   backdrop-filter: blur(6px);
   background: linear-gradient(180deg, rgba(3, 6, 12, 0.6), rgba(3, 6, 12, 0.35));
   border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-  box-sizing: content-box;
-}
-
-.site-header, .site-header * {
-    box-sizing: border-box;
 }
 
 .header-inner {
@@ -102,7 +90,13 @@
 
 .nav-link:hover {
   color: var(--text-pure);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-link.active,
+.nav-link[aria-current="page"] {
+  color: var(--accent);
+  background: rgba(87, 230, 255, 0.12);
 }
 
 .burger {
@@ -186,14 +180,32 @@
   }
 }
 
-/* Footer Styles */
 .site-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.03);
-  color: rgba(255, 255, 255, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
   text-align: center;
   background: var(--bg-modal);
   padding: 16px 0;
   font-family: IBM Plex Mono;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+}
+
+.footer-links a {
+  color: var(--text-main);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
 }
 
 .social-icons {
@@ -224,7 +236,6 @@
   transform: translateY(-1px);
 }
 
-/* Badge de Version de Projet */
 .version-badge {
   display: inline-block;
   font-size: 0.72rem;
@@ -246,11 +257,6 @@
   border-radius: 20px;
 }
 
-/* ==========================================================================
-   Accessibilité RGAA 4.1 & W3C
-   ========================================================================== */
-
-/* 1. Lien d'évitement / Skip Link (RGAA 12.7) */
 .skip-link {
   position: absolute;
   top: -120px;
@@ -271,11 +277,14 @@
 .skip-link:focus,
 .skip-link:focus-visible {
   top: 16px;
-  outline: 3px solid #ffffff;
+  outline: 3px solid var(--text-pure);
   outline-offset: 2px;
 }
 
-/* 2. Classe utilitaire pour lecteurs d'écran (RGAA 1.2, 11.1) */
+.is-hidden {
+  display: none !important;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -288,19 +297,16 @@
   border: 0;
 }
 
-/* 3. Indicateur de focus visible renforcé (RGAA 10.7) */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Suppression du contour de focus sur le conteneur principal lors du saut du skip link */
 main:focus,
 main[tabindex="-1"]:focus {
   outline: none;
 }
 
-/* 4. Prise en charge des préférences de réduction de mouvement (RGAA 13.8) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -311,4 +317,3 @@ main[tabindex="-1"]:focus {
     scroll-behavior: auto !important;
   }
 }
-

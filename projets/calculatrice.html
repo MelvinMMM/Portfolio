@@ -3,22 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculatrice</title>
+    <title>Calculatrice | Melvin Mateta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <link rel="stylesheet" href="../css/stylec.css">
-    <link rel="icon" type="Image/jpg" href="../img/logo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-    <main id="main-content" class="container d-flex flex-column justify-content-center align-items-center" style="min-height: 100vh;" tabindex="-1">
+    <main id="main-content" class="container d-flex flex-column justify-content-center align-items-center min-vh-100" tabindex="-1">
         <h1 class="mb-4 mt-4 titre-calculatrice">Calculatrice</h1>
         <div id="root"></div>
+        <p class="mt-4">
+            <a href="../detail/detailcalculatrice.html" class="btn btn-dark border border-light">Retour à la fiche projet</a>
+        </p>
     </main>
-    
+
     <script type="text/babel">
         function Calculatrice() {
             const [nombreafficher, setNombreAfficher] = React.useState("");
@@ -27,14 +31,11 @@
                 const toucheUtiliser = (e) => {
                     if (e.key === "Backspace") {
                         setNombreAfficher(nombreafficher.slice(0, -1));
-                    } 
-                    else if (e.key === "Enter") {
+                    } else if (e.key === "Enter") {
                         calculer();
-                    } 
-                    else if (e.key === "C" || e.key === "c") {
+                    } else if (e.key === "C" || e.key === "c") {
                         effacer();
-                    } 
-                    else if (/[0-9+\-*/.=]/.test(e.key)) {
+                    } else if (/[0-9+\-*/.=]/.test(e.key)) {
                         ajouter(e.key);
                     }
                 };
@@ -61,10 +62,23 @@
             };
 
             const boutons = [
-                "7","8","9","/","C",
-                "4","5","6","*","-",
-                "1","2","3","+","=",
-                "0","."
+                { val: "7", label: "7" },
+                { val: "8", label: "8" },
+                { val: "9", label: "9" },
+                { val: "/", label: "Diviser" },
+                { val: "C", label: "Effacer tout" },
+                { val: "4", label: "4" },
+                { val: "5", label: "5" },
+                { val: "6", label: "6" },
+                { val: "*", label: "Multiplier" },
+                { val: "-", label: "Soustraire" },
+                { val: "1", label: "1" },
+                { val: "2", label: "2" },
+                { val: "3", label: "3" },
+                { val: "+", label: "Additionner" },
+                { val: "=", label: "Calculer le résultat" },
+                { val: "0", label: "0" },
+                { val: ".", label: "Virgule décimale" }
             ];
 
             const clickDeclancher = (val) => {
@@ -74,25 +88,28 @@
             };
 
             return (
-                <div className="calculatrice p-4 shadow-lg" style={{maxWidth: "500px", margin: "15% auto"}}>
-                    <input 
-                        type="text" 
-                        className="form-control mb-4 text-end fs-2 py-3" 
-                        value={nombreafficher} 
-                        readOnly 
+                <div className="calculatrice p-4 shadow-lg" style={{ maxWidth: "500px", width: "100%" }}>
+                    <input
+                        type="text"
+                        className="form-control mb-4 text-end fs-2 py-3"
+                        value={nombreafficher}
+                        readOnly
                         aria-label="Écran d'affichage de la calculatrice"
+                        aria-live="polite"
                     />
-                    <div 
-                        className="d-grid gap-3" 
-                        style={{gridTemplateColumns: "repeat(5, 1fr)", display: "grid"}}
+                    <div
+                        className="d-grid gap-3"
+                        style={{ gridTemplateColumns: "repeat(5, 1fr)", display: "grid" }}
                     >
                         {boutons.map((b, i) => (
-                            <button 
-                                key={i} 
-                                className={`btn btn-${b === "C" ? "danger" : b === "=" ? "success" : "secondary"} fs-2 py-3`} 
-                                onClick={() => clickDeclancher(b)}
+                            <button
+                                key={i}
+                                type="button"
+                                aria-label={b.label}
+                                className={`btn btn-${b.val === "C" ? "danger" : b.val === "=" ? "success" : "dark"} fs-2 py-3`}
+                                onClick={() => clickDeclancher(b.val)}
                             >
-                                {b}
+                                {b.val}
                             </button>
                         ))}
                     </div>
@@ -103,6 +120,5 @@
         const root = ReactDOM.createRoot(document.getElementById("root"));
         root.render(<Calculatrice />);
     </script>
-
 </body>
 </html>

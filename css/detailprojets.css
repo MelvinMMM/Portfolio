@@ -58,9 +58,6 @@ p {
   letter-spacing: normal;
 }
 
-/* ==========================================================================
-   En-tête de Projet & HUD Metadata Card
-   ========================================================================== */
 .project-header {
   width: 100%;
   text-align: center;
@@ -113,9 +110,6 @@ p {
   margin: 0;
 }
 
-/* ==========================================================================
-   Hero Media (Image principale & Vidéo intro)
-   ========================================================================== */
 .project-image-full {
   width: 100%;
   max-width: 880px;
@@ -139,21 +133,6 @@ p {
   box-shadow: 0 16px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(87, 230, 255, 0.15);
 }
 
-.project-video {
-  width: 100%;
-  margin: 0 auto;
-  overflow: hidden;
-  border-radius: 12px;
-  flex: 1;
-}
-
-.project-video video {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 12px;
-}
-
 .project-video-format-mobile {
   width: 100%;
   max-width: 320px;
@@ -173,9 +152,6 @@ p {
   border-radius: 16px;
 }
 
-/* ==========================================================================
-   Section Description
-   ========================================================================== */
 .project-info {
   width: 100%;
   margin: 24px 0;
@@ -229,9 +205,6 @@ p {
   margin-bottom: 0;
 }
 
-/* ==========================================================================
-   Fonctionnalités Clés (Feature Showcase Cards)
-   ========================================================================== */
 .project-video-wrapper {
   background: var(--card-bg);
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -295,6 +268,7 @@ p {
   flex: 1 1 50%;
   width: 100%;
   max-width: 100%;
+  margin: 0 auto;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
@@ -318,6 +292,12 @@ p {
   cursor: zoom-in;
 }
 
+.project-image img:focus-visible,
+.project-image-full img:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .audio-card {
   display: flex;
   flex-direction: column;
@@ -333,9 +313,6 @@ p {
   margin-top: 4px;
 }
 
-/* ==========================================================================
-   Boutons d'Action (GitHub / Netlify / Prod)
-   ========================================================================== */
 .project-links {
   margin: 40px 0 24px 0;
   display: flex;
@@ -370,9 +347,6 @@ p {
   transform: translateY(-2px);
 }
 
-/* ==========================================================================
-   Carrousel "Voir d'autres projets"
-   ========================================================================== */
 .see-more.container {
   width: 100%;
   max-width: 1040px;
@@ -457,8 +431,7 @@ p {
   padding: 18px 20px;
 }
 
-.see-more .preview-info h3,
-.see-more .preview-info h5 {
+.see-more .preview-info h3 {
   font-family: Orbitron, sans-serif;
   color: var(--text-pure);
   margin: 0 0 8px 0;
@@ -494,7 +467,7 @@ p {
 }
 
 .nav-arrow:hover:not(:disabled) {
-  background: #ffffff;
+  background: var(--text-pure);
   transform: translateY(-50%) scale(1.1);
   box-shadow: 0 0 20px rgba(87, 230, 255, 0.5);
 }
@@ -514,9 +487,6 @@ p {
   right: -20px;
 }
 
-/* ==========================================================================
-   Lightbox Popup
-   ========================================================================== */
 .lightbox-overlay {
   position: fixed;
   top: 0;
@@ -554,9 +524,32 @@ p {
   transform: scale(1);
 }
 
-/* ==========================================================================
-   Responsive Design & Breakpoints
-   ========================================================================== */
+.lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--text-dark);
+  border: 2px solid var(--text-pure);
+  font-size: 1.6rem;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background: var(--text-pure);
+  transform: scale(1.08);
+}
+
 @media (max-width: 860px) {
   main.page,
   main.container {

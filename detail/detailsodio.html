@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projet - Sodio (Sonic-Audio)</title>
+    <meta name="description" content="Sodio (Sonic-Audio) — Application Windows de dictée vocale STT ultra-rapide propulsée par Whisper Local GPU CUDA et Google Gemini (choix du modèle).">
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/detailprojets.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -18,28 +19,28 @@
     <header class="site-header" role="banner">
         <div class="container header-inner">
             <a class="brand" href="../index.html">
-                <img src="../img/logo.png" alt="Logo Melvin Mateta" class="brand-logo">
+                <img src="../img/logo.png" alt="" aria-hidden="true" class="brand-logo">
                 <span class="brand-name">Melvin Mateta</span>
             </a>
-            <button class="burger" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="main-nav">
+            <button type="button" class="burger" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="main-nav">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
             <nav class="nav" id="main-nav" aria-label="Navigation principale">
                 <a class="nav-link" href="../projets.html">Projets</a>
-                <a class="nav-link" href="../apropos.html">A propos</a>
+                <a class="nav-link" href="../apropos.html">À propos</a>
             </nav>
         </div>
     </header>
 
     <main class="container page" id="main-content" tabindex="-1">
         <section class="project-header">
-            <h1>Sodio (Sonic-Audio) <span class="version-badge">v1.0.0</span></h1>
+            <h1>Sodio (Sonic-Audio) <span class="version-badge">v2.0.0</span></h1>
             <div class="info1">
                 <div class="mise_en_forme">
                     <p><strong>Compétences</strong></p>
-                    <p>Python, IA Générative</p>
+                    <p>Python, IA Générative,<br>Whisper CUDA, Audio STT</p>
                 </div>
                 <div class="mise_en_forme">
                     <p><strong>Équipe</strong></p>
@@ -47,106 +48,100 @@
                 </div>
                 <div class="mise_en_forme">
                     <p><strong>Date</strong></p>
-                    <p>Octobre 2026</p>
+                    <p>Octobre – Novembre 2026</p>
                 </div>
             </div>
-            
+
             <div class="project-image-full">
-                <img src="../img/sodio/parametre.png" alt="Sodio (Sonic-Audio) Tableau de bord et paramètres audio">
+                <img src="../img/sodio/parametre.png" alt="Interface générale de Sodio (Sonic-Audio) avec sélection du microphone, raccourci global F4 et réglages du HUD">
             </div>
         </section>
 
         <section class="project-info">
             <div class="info2">
-                <h2><strong>Description du Projet</strong></h2>
+                <h2>Description du Projet</h2>
                 <p>
-                    <strong>Sodio (Sonic-Audio)</strong> est un micro-agent de bureau Windows souverain et ultra-rapide de dictée vocale, pensé et développé sur-mesure pour fluidifier le workflow créatif et technique quotidien.
+                    <strong>Sodio (Sonic-Audio)</strong> est une application Windows de dictée vocale (<em>Speech-to-Text</em>) conçue en <strong>Python</strong> pour capturer la parole et injecter instantanément le texte retranscrit et ponctué à la position du curseur, dans n'importe quel logiciel (éditeur de code, terminal, navigateur, Discord ou traitement de texte).
                 </p>
                 <p>
-                    Inspiré de l’énergie mystique de <em>Darkspine Sonic</em> (Aura violette électrique et anneaux dorés), Sodio élimine toute latence : le flux de voix est capturé directement en mémoire vive (RAM) à 16 kHz, analysé par l'API multimodale <strong>Google Gemini Flash-Lite</strong>, puis injecté instantanément sous le curseur dans n'importe quel logiciel (VS Code, terminal, navigateur, Discord) en <strong>moins de 1,2 seconde</strong>.
+                    Propulsée par une <strong>architecture hybride à double moteur IA</strong>, la version 2.0 combine un moteur <strong>Local Whisper</strong> accéléré sur GPU NVIDIA CUDA (par défaut, réponse en <strong>moins de 0,3 seconde</strong>, 100 % hors-ligne et sans quota) avec le moteur cloud <strong>Google Gemini</strong> multimodal (sélection libre parmi plusieurs modèles Gemini via clé API Google AI Studio) utilisable à distance ou en secours.
                 </p>
-                <div style="margin-top: 1.5rem;">
-                    <a href="https://github.com/MelvinMMM/Sodio" target="_blank" rel="noopener noreferrer" class="btn" style="display: inline-flex; align-items: center; gap: 0.5rem;">
-                        <i class="fa-brands fa-github"></i> Voir le code sur GitHub
-                    </a>
-                </div>
             </div>
         </section>
 
-        <section class="project-video-wrapper">
-            <div class="project-video-text">
-                <h2>Paramètres Audio & Déclenchement Sonic-Toggle</h2>
+        <section class="project-info">
+            <div class="info2">
+                <h2>Architecture &amp; Ingénierie Temps Réel</h2>
                 <p>
-                    Grâce à un hook clavier global bas niveau non-bloquant, un simple appui sur le raccourci (par défaut <strong>F4</strong>) déclenche l'enregistrement sans jamais voler le focus de la fenêtre de travail en cours. L'utilisateur peut sélectionner son périphérique d'entrée micro, ajuster la sensibilité et choisir le niveau de feedback audio et visuel (Aura HUD).
+                    <strong>Pipeline in-memory &amp; Sonic-Toggle :</strong> Un hook clavier global bas niveau non-bloquant (<code>keyboard</code>, touche <strong>F4</strong> par défaut) déclenche la capture audio directement en mémoire vive à 16 kHz mono via <code>sounddevice</code> sans voler le focus de la fenêtre active. Dès la fin de la dictée, le texte est injecté automatiquement au curseur (<code>pyperclip</code> et simulation clavier).
                 </p>
-            </div>
-
-            <div class="project-image">
-                <img src="../img/sodio/parametre.png" alt="Interface des paramètres et sélecteur de microphone de Sodio">
+                <p>
+                    <strong>Optimisation matérielle &amp; Intégration Windows :</strong> Le moteur local s'appuie sur <code>faster-whisper</code> (CTranslate2, CUDA 12, CuDNN en FP16 avec repli automatique CPU INT8) et charge dynamiquement les bibliothèques NVIDIA ainsi qu'un cache modèle en VRAM. L'application tourne silencieusement en arrière-plan sous <code>pythonw.exe</code> avec verrou mono-instance (PID), icône <strong>System Tray</strong> (<code>pystray</code>) et <strong>HUD flottant discret</strong> (rouge en écoute, jaune en transcription).
+                </p>
             </div>
         </section>
 
         <section class="project-video-wrapper">
             <div class="project-image">
-                <img src="../img/sodio/moteuriacle.png" alt="Configuration du modèle Gemini et de la clé API Google AI Studio">
+                <img src="../img/sodio/moteuriacle.png" alt="Panneau de configuration des moteurs de transcription IA et de la clé API dans Sodio">
             </div>
 
             <div class="project-video-text">
-                <h2>Moteur IA Multimodal & Gestion de Clé</h2>
+                <h2>Double Moteur IA : Whisper Local CUDA &amp; Gemini</h2>
                 <p>
-                    Sodio s'appuie directement sur les modèles multimodaux de pointe de <strong>Google Gemini</strong> via le quota personnel gratuit de Google AI Studio. L'interface dédiée permet d'enregistrer et de tester sa clé en toute sécurité, de basculer de modèle (Gemini Flash-Lite) et d'assurer une ponctuation et un formatage automatique parfait du langage parlé.
+                    L'onglet dédié permet de basculer librement entre le moteur <strong>Local Whisper</strong> (modèles <code>tiny</code>, <code>base</code>, <code>small</code> et <code>medium</code> avec test de latence intégré) et le moteur cloud <strong>Google Gemini</strong> avec choix direct du modèle (<code>gemini-flash-lite-latest</code>, <code>gemini-3.5-flash-lite</code>, <code>gemini-3-flash-preview</code>) via sa clé API personnelle Google AI Studio. Un mécanisme de repli automatique entre modèles assure la continuité de service en cas de surcharge réseau.
                 </p>
             </div>
         </section>
 
         <section class="project-video-wrapper">
             <div class="project-video-text">
-                <h2>Lexique Personnel & Jargon Spécialisé</h2>
+                <h2>Lexique Personnel &amp; Amorçage Contextuel</h2>
                 <p>
-                    Pour pallier les erreurs courantes de transcription sur les termes techniques ou artistiques rares (noms de VST, logiciels musicaux comme LMMS, frameworks de dev, terminologie IA), Sodio intègre un dictionnaire personnalisé interactif. Chaque mot ajouté est injecté dans le prompt système pour garantir une retranscription fidèle dès le premier essai.
+                    Pour garantir une orthographe exacte des termes techniques, noms de projets, acronymes (<code>STT</code>, <code>TTS</code>, <code>LLM</code>, <code>API</code>) ou logiciels audio (<code>LMMS</code>, <code>VST</code>), Sodio embarque un gestionnaire de vocabulaire personnalisé. Chaque terme ajouté est injecté dans l'amorçage contextuel (<code>initial_prompt</code>) de Whisper local et dans les instructions système de Gemini.
                 </p>
             </div>
 
             <div class="project-image">
-                <img src="../img/sodio/lexique.png" alt="Gestionnaire de vocabulaire et lexique personnalisé">
+                <img src="../img/sodio/lexique.png" alt="Gestionnaire de lexique personnel de Sodio contenant les termes techniques et noms de projets">
             </div>
         </section>
 
         <section class="project-video-wrapper">
             <div class="project-image">
-                <img src="../img/sodio/historique.png" alt="Journal d'historique local et ré-écoute des enregistrements">
+                <img src="../img/sodio/historique.png" alt="Écran d'historique local 24 heures des dictées vocales dans Sodio">
             </div>
 
             <div class="project-video-text">
-                <h2>Historique Intelligent & Ré-écoute</h2>
+                <h2>Historique Local 24h &amp; Ré-écoute</h2>
                 <p>
-                    L'application garde une trace des dictées récentes avec horodatage, durée d'enregistrement et temps de calcul. L'utilisateur peut ré-écouter le fichier audio in-memory sauvegardé, copier le texte généré dans le presse-papier en un clic ou corriger une dictée antérieure.
+                    Chaque dictée est journalisée localement avec son horodatage, sa durée audio et son temps d'inférence. Depuis le tableau de bord, l'utilisateur peut réécouter ses enregistrements, copier une transcription en un clic ou la réinjecter, tout en bénéficiant d'une <strong>purge automatique quotidienne</strong> des fichiers audio expirés.
                 </p>
             </div>
         </section>
 
         <section class="project-video-wrapper">
             <div class="project-video-text">
-                <h2>Confidentialité Locale & Purge 24h</h2>
+                <h2>Souveraineté &amp; Confidentialité Hors-Ligne</h2>
                 <p>
-                    Conçu avec une politique stricte de souveraineté des données, Sodio ne transmet aucun audio à des serveurs tiers en dehors de l'appel direct à l'API Google via la clé de l'utilisateur. Tous les fichiers audio temporaires conservés pour la ré-écoute sont <strong>automatiquement purgés après 24 heures</strong>.
+                    En mode <strong>Local Whisper</strong>, l'intégralité du traitement reste strictement confinée sur le PC : aucun paquet audio ou texte ne transite par internet. En mode cloud, la communication s'effectue directement avec l'API officielle Google AI Studio via la clé privée de l'utilisateur, et tous les fichiers sensibles (configuration, historique, enregistrements) sont exclus du suivi Git.
                 </p>
             </div>
 
             <div class="project-image">
-                <img src="../img/sodio/donneepriver.png" alt="Panneau de confidentialité et rétention des données de Sodio">
+                <img src="../img/sodio/donneepriver.png" alt="Onglet Souveraineté et Confidentialité des données privées de Sodio">
             </div>
         </section>
 
         <section class="project-links">
-            <a href="https://github.com/MelvinMMM/Sodio" target="_blank" rel="noopener noreferrer" aria-label="Voir le Repo GitHub (nouvel onglet)">Voir le Repo GitHub</a>
+            <a href="https://github.com/MelvinMMM/Sodio" target="_blank" rel="noopener noreferrer" aria-label="Voir le Repo GitHub de Sodio (nouvel onglet)">Voir le Repo GitHub</a>
         </section>
 
         <section class="see-more container">
             <h2 class="section-title">Voir d'autres projets</h2>
             <div class="see-more-wrapper">
-                <button class="nav-arrow left" id="prevBtn" aria-label="Projet précédent">
-                    <i class="fas fa-chevron-left"></i>
+                <button type="button" class="nav-arrow left" id="prevBtn" aria-label="Projet précédent">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
                 </button>
 
                 <div class="see-more-grid scroll-container" id="projectScroll">
@@ -156,7 +151,7 @@
                         </div>
                         <div class="preview-info">
                             <h3>Mixology Master</h3>
-                            <span>Application d'apprentissage barman & cocktails.</span>
+                            <span>Application d'apprentissage barman &amp; cocktails.</span>
                         </div>
                     </a>
 
@@ -166,7 +161,7 @@
                         </div>
                         <div class="preview-info">
                             <h3>ToitMoi</h3>
-                            <span>Tinder du logement & Swipe 60fps</span>
+                            <span>Tinder du logement &amp; Swipe 60fps</span>
                         </div>
                     </a>
 
@@ -206,13 +201,13 @@
                         </div>
                         <div class="preview-info">
                             <h3>La Légende d'El Agatha</h3>
-                            <span>Jeu rétro 2D Pixel Art & RPG</span>
+                            <span>Jeu rétro 2D Pixel Art &amp; RPG</span>
                         </div>
                     </a>
 
                     <a href="detailtcta.html" class="project-preview">
                         <div class="preview-image">
-                            <img src="../img/tcta/tctascreen.png" alt="Soundtrack">
+                            <img src="../img/tcta/tctascreen.png" alt="The Chronicles of The Abyss">
                         </div>
                         <div class="preview-info">
                             <h3>The Chronicles of The Abyss</h3>
@@ -221,8 +216,8 @@
                     </a>
                 </div>
 
-                <button class="nav-arrow right" id="nextBtn" aria-label="Projet suivant">
-                    <i class="fas fa-chevron-right"></i>
+                <button type="button" class="nav-arrow right" id="nextBtn" aria-label="Projet suivant">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
                 </button>
             </div>
         </section>
@@ -266,6 +261,9 @@
                     </svg>
                 </a>
             </div>
+            <nav class="footer-links" aria-label="Liens de pied de page">
+                <a href="../plan-du-site.html">Plan du site</a>
+            </nav>
             <p>© 2026 Melvin Mateta — Portfolio</p>
         </div>
     </footer>

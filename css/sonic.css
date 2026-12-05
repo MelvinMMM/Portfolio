@@ -1,21 +1,23 @@
 :root {
-  --sonic-bg: linear-gradient(180deg, #062c66 0%, #0066d1 45%, #0b61d6 100%);
+  --sonic-bg: linear-gradient(180deg, #041c45 0%, #004394 45%, #053b8a 100%);
   --sonic-accent: #ffd24a;
   --sonic-text: #06131a;
+  --sonic-surface: rgba(4, 20, 52, 0.62);
 }
 
 body.sonic-mode {
   background: var(--sonic-bg);
-  color: var(--sonic-text);
+  color: var(--text-pure);
 }
 
 body.sonic-mode .site-header {
-  background: rgba(0, 102, 209, 0.95);
+  background: rgba(4, 28, 69, 0.96);
+  border-bottom: 1px solid rgba(255, 210, 74, 0.35);
 }
 
 body.sonic-mode .brand-logo {
   background: rgba(255, 210, 74, 0.15);
-  border: 1.5px solid rgba(255, 210, 74, 0.5);
+  border: 1.5px solid rgba(255, 210, 74, 0.65);
   box-shadow: 0 0 10px rgba(255, 210, 74, 0.35);
   padding: 3px;
   border-radius: 50%;
@@ -27,12 +29,41 @@ body.sonic-mode .brand-logo:hover {
   box-shadow: 0 0 16px rgba(255, 210, 74, 0.6);
 }
 
-body.sonic-mode .brand-name {
+body.sonic-mode .brand-name,
+body.sonic-mode .page-title,
+body.sonic-mode .section-title,
+body.sonic-mode .meta {
   color: var(--text-pure);
+}
+
+body.sonic-mode .section-title {
+  border-left-color: var(--sonic-accent);
 }
 
 body.sonic-mode .nav-link {
   color: rgba(255, 255, 255, 0.95);
+}
+
+body.sonic-mode .page-desc,
+body.sonic-mode .card p,
+body.sonic-mode .preview-info span {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+body.sonic-mode .btn.ghost {
+  color: var(--text-pure);
+  border-color: var(--text-pure);
+  background: rgba(4, 20, 52, 0.35);
+}
+
+body.sonic-mode .btn.ghost:hover {
+  background: var(--sonic-accent);
+  color: var(--sonic-text);
+  border-color: var(--sonic-accent);
+}
+
+body.sonic-mode .stack-category h3 {
+  color: var(--sonic-accent);
 }
 
 body.sonic-mode .mode-switch {
@@ -61,9 +92,27 @@ body.sonic-mode .music-toggle {
 }
 
 body.sonic-mode .card {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--sonic-text);
+  background: var(--sonic-surface);
+  border: 1px solid rgba(255, 210, 74, 0.5);
+  color: var(--text-pure);
   pointer-events: visible;
+}
+
+body.sonic-mode .project-preview {
+  background: var(--sonic-surface);
+  border: 1px solid rgba(255, 210, 74, 0.5);
+}
+
+body.sonic-mode .badge {
+  background: var(--sonic-surface);
+  color: var(--text-pure);
+  border: 1px solid rgba(255, 210, 74, 0.65);
+}
+
+body.sonic-mode .badge:hover {
+  background: var(--sonic-accent);
+  color: var(--sonic-text);
+  border-color: var(--sonic-accent);
 }
 
 body.sonic-mode .card1:hover,
@@ -76,15 +125,15 @@ body.sonic-mode .card3:hover {
 }
 
 body.sonic-mode .card1:hover {
-  background-image: url('../img/sonic/sonic1.gif');
+  background-image: linear-gradient(rgba(4, 20, 52, 0.72), rgba(4, 20, 52, 0.72)), url('../img/sonic/sonic1.gif');
 }
 
 body.sonic-mode .card2:hover {
-  background-image: url('../img/sonic/sonic2.gif');
+  background-image: linear-gradient(rgba(4, 20, 52, 0.72), rgba(4, 20, 52, 0.72)), url('../img/sonic/sonic2.gif');
 }
 
 body.sonic-mode .card3:hover {
-  background-image: url('../img/sonic/sonic3.gif');
+  background-image: linear-gradient(rgba(4, 20, 52, 0.72), rgba(4, 20, 52, 0.72)), url('../img/sonic/sonic3.gif');
 }
 
 body.sonic-mode .visual-plate {
@@ -95,4 +144,18 @@ body.sonic-mode .visual-plate {
 body.sonic-mode .portrait {
   transform: none;
   height: 100%;
+}
+
+body.sonic-mode :focus-visible {
+  outline: 3px solid var(--text-pure);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #041c45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.sonic-mode .card1:hover,
+  body.sonic-mode .card2:hover,
+  body.sonic-mode .card3:hover {
+    background-image: none;
+  }
 }

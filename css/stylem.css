@@ -1,50 +1,84 @@
 h1 {
     font-size: 25px;
-    margin-bottom: 100px;
+    margin-bottom: 48px;
 }
 
 .part-gauche {
   position: relative;
-  overflow: hidden;
-  height: 100vh;
+  overflow-y: auto;
+  min-height: 100vh;
+  padding-bottom: 84px !important;
 }
+
 .part-droite {
-  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
   border-radius: 0.5rem;
   padding: 0.5rem;
-  height: 100vh;
+  min-height: 100vh;
   background-color: #c7c7c7;
 }
 
 #coordonner {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.92);
   border-radius: 0.5rem;
   font-weight: 500;
-  color: #333;
-  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+  color: #1f1f1f;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
 }
 
 .block {
   width: 90%;
   margin: 1.5rem auto;
   padding: 1.2rem;
-  border: 2px solid #6c757d;
+  border: 2px solid #adb5bd;
   border-radius: 0.75rem;
   text-align: center;
   cursor: pointer;
+  background-color: transparent;
+  color: #f8f9fa;
+  display: block;
   transition: all 0.2s ease;
 }
-.block:hover {
+
+.block:hover,
+.block:focus-visible {
   background-color: #000000;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  
+  border-color: #57e6ff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
+
 .bg-danger.text-white {
-  background-color: #dc3545 !important;
-  color: white !important;
+  background-color: #b02a37 !important;
+  color: #ffffff !important;
 }
 
 #alert {
   position: relative;
   z-index: 1050;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  background: #57e6ff;
+  color: #030612;
+  padding: 10px 18px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: 8px;
+  z-index: 10000;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid #57e6ff;
+  outline-offset: 2px;
 }

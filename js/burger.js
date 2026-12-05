@@ -19,14 +19,12 @@ document.addEventListener('DOMContentLoaded', () => {
         burger.setAttribute('aria-expanded', String(isOpen));
     });
 
-    // Fermeture à la touche Escape (W3C APG Standard)
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && nav.classList.contains('open')) {
             closeNav();
         }
     });
 
-    // Fermeture au clic en dehors du menu
     document.addEventListener('click', (e) => {
         if (nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)) {
             nav.classList.remove('open');

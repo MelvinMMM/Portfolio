@@ -1,8 +1,3 @@
-/**
- * Hub de Navigation Cyber - Système de Recherche et Filtrage Interactif
- * Portfolio de Melvin Mateta
- */
-
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('project-search');
     const clearSearchBtn = document.getElementById('clear-search');
@@ -16,11 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!cardElements.length) return;
 
-    // État courant des filtres
     let currentTag = 'all';
     let currentSearch = '';
 
-    // Fonction de normalisation pour la recherche insensible à la casse et aux accents
     const normalize = (str) => {
         return (str || '')
             .normalize('NFD')
@@ -29,12 +22,11 @@ document.addEventListener('DOMContentLoaded', () => {
             .trim();
     };
 
-    // Extraction et indexation des données de chaque carte
     const projectsData = Array.from(cardElements).map((card) => {
         const titleEl = card.querySelector('.card-title');
         const textEl = card.querySelector('.card-text');
         const badgeEls = card.querySelectorAll('.badge');
-        
+
         const title = titleEl ? titleEl.textContent : '';
         const text = textEl ? textEl.textContent : '';
         const badges = Array.from(badgeEls).map(b => b.textContent.trim());
@@ -53,7 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     });
 
-    // Décompte de la fréquence de chaque badge technologique
     const badgeCounts = {};
     projectsData.forEach(p => {
         p.badges.forEach(badge => {
@@ -61,40 +52,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Tri des badges par popularité (fréquence décroissante), puis alphabétique
     const sortedBadges = Object.keys(badgeCounts).sort((a, b) => {
         const diff = badgeCounts[b] - badgeCounts[a];
         if (diff !== 0) return diff;
         return a.localeCompare(b);
     });
 
-    // Génération dynamique des boutons de filtre
     const buildFilterButtons = () => {
         if (!filterTagsContainer) return;
         filterTagsContainer.innerHTML = '';
 
-        // Bouton 'Tous'
         const allBtn = document.createElement('button');
         allBtn.type = 'button';
         allBtn.className = 'filter-tag-btn is-active';
         allBtn.dataset.tag = 'all';
-        allBtn.innerHTML = `Tous <span class="tag-count">${projectsData.length}</span>`;
+        allBtn.setAttribute('aria-pressed', 'true');
+        allBtn.innerHTML = `Tous <span class="tag-count" aria-hidden="true">${projectsData.length}</span>`;
+        allBtn.setAttribute('aria-label', `Tous les projets (${projectsData.length})`);
         filterTagsContainer.appendChild(allBtn);
 
-        // Boutons par technologie
         sortedBadges.forEach(badgeName => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'filter-tag-btn';
             btn.dataset.tag = badgeName;
-            btn.innerHTML = `${badgeName} <span class="tag-count">${badgeCounts[badgeName]}</span>`;
+            btn.setAttribute('aria-pressed', 'false');
+            btn.innerHTML = `${badgeName} <span class="tag-count" aria-hidden="true">${badgeCounts[badgeName]}</span>`;
+            btn.setAttribute('aria-label', `Filtrer par ${badgeName} (${badgeCounts[badgeName]} projet${badgeCounts[badgeName] > 1 ? 's' : ''})`);
             filterTagsContainer.appendChild(btn);
         });
     };
 
     buildFilterButtons();
 
-    // Mise à jour de l'URL sans rechargement
     const updateUrlParams = () => {
         const url = new URL(window.location.href);
         if (currentTag && currentTag !== 'all') {
@@ -113,13 +103,11 @@ document.addEventListener('DOMContentLoaded', () => {
         window.history.replaceState({ tag: currentTag, search: currentSearch }, '', newUrl);
     };
 
-    // Application du filtre global (recherche + tag)
     const applyFilters = () => {
         const normalizedQuery = normalize(currentSearch);
         let visibleCount = 0;
 
         projectsData.forEach(project => {
-            // Correspondance du tag
             let matchesTag = false;
             if (currentTag === 'all') {
                 matchesTag = true;
@@ -128,7 +116,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 matchesTag = project.rawBadgesLower.includes(targetTagLower);
             }
 
-            // Correspondance du texte de recherche
             let matchesSearch = true;
             if (normalizedQuery) {
                 const inTitle = project.normalizedTitle.includes(normalizedQuery);
@@ -147,7 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Gestion de la visibilité des blocs de catégories
         categoryBlocks.forEach(block => {
             const visibleCardsInBlock = block.querySelectorAll('.card:not(.is-hidden)');
             if (visibleCardsInBlock.length === 0) {
@@ -157,12 +143,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Mise à jour du message de comptage
         if (resultsCountEl) {
             if (currentTag === 'all' && !normalizedQuery) {
                 resultsCountEl.textContent = `Affichage de l'ensemble des ${projectsData.length} projets`;
             } else if (visibleCount === 0) {
-                resultsCountEl.textContent = `0 projet trouvé`;
+                resultsCountEl.textContent = '0 projet trouvé';
             } else if (visibleCount === 1) {
                 let context = currentTag !== 'all' ? ` avec le tag « ${currentTag} »` : '';
                 if (normalizedQuery) context += ` pour « ${currentSearch} »`;
@@ -174,25 +159,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Affichage de l'état vide si aucun résultat
         if (emptyStateEl) {
-            if (visibleCount === 0) {
-                emptyStateEl.style.display = 'block';
-            } else {
-                emptyStateEl.style.display = 'none';
-            }
+            emptyStateEl.classList.toggle('is-hidden', visibleCount !== 0);
         }
 
-        // Affichage des boutons de réinitialisation et de clear
         const isFiltered = currentTag !== 'all' || Boolean(currentSearch);
         if (resetFiltersBtn) {
-            resetFiltersBtn.style.display = isFiltered ? 'inline-flex' : 'none';
+            resetFiltersBtn.classList.toggle('is-hidden', !isFiltered);
         }
         if (clearSearchBtn) {
-            clearSearchBtn.style.display = currentSearch ? 'inline-flex' : 'none';
+            clearSearchBtn.classList.toggle('is-hidden', !currentSearch);
         }
 
-        // Mise à jour de l'état actif des boutons de tags
         if (filterTagsContainer) {
             const buttons = filterTagsContainer.querySelectorAll('.filter-tag-btn');
             buttons.forEach(btn => {
@@ -210,13 +188,11 @@ document.addEventListener('DOMContentLoaded', () => {
         updateUrlParams();
     };
 
-    // Sélection d'un tag
     const selectTag = (tag) => {
         currentTag = tag || 'all';
         applyFilters();
     };
 
-    // Réinitialisation complète
     const resetAllFilters = () => {
         currentTag = 'all';
         currentSearch = '';
@@ -224,7 +200,6 @@ document.addEventListener('DOMContentLoaded', () => {
         applyFilters();
     };
 
-    // Événement clic sur la barre de tags
     if (filterTagsContainer) {
         filterTagsContainer.addEventListener('click', (e) => {
             const btn = e.target.closest('.filter-tag-btn');
@@ -234,7 +209,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Événement saisie dans la barre de recherche
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
             currentSearch = e.target.value.trim();
@@ -250,7 +224,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Événement bouton d'effacement de la recherche
     if (clearSearchBtn) {
         clearSearchBtn.addEventListener('click', () => {
             if (searchInput) {
@@ -262,7 +235,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Événement boutons de réinitialisation
     if (resetFiltersBtn) {
         resetFiltersBtn.addEventListener('click', resetAllFilters);
     }
@@ -270,17 +242,14 @@ document.addEventListener('DOMContentLoaded', () => {
         emptyStateResetBtn.addEventListener('click', resetAllFilters);
     }
 
-    // Rendre les badges à l'intérieur des cartes interactifs
     document.querySelectorAll('.card .badge').forEach(badge => {
-        badge.style.cursor = 'pointer';
-        badge.setAttribute('title', `Filtrer par ${badge.textContent.trim()}`);
+        const tagText = badge.textContent.trim();
+        badge.setAttribute('aria-label', `Filtrer les projets par ${tagText}`);
         badge.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            const tagText = badge.textContent.trim();
             selectTag(tagText);
-            
-            // Scroll fluide vers la barre de filtres si nécessaire
+
             const filterSection = document.querySelector('.filter-section');
             if (filterSection) {
                 filterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -288,14 +257,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Gestion de l'historique et des paramètres d'URL au chargement initial
     const parseInitialUrlParams = () => {
         const urlParams = new URLSearchParams(window.location.search);
         const tagParam = urlParams.get('tag');
         const searchParam = urlParams.get('search');
 
         if (tagParam) {
-            // Vérifier si le tag existe parmi les badges ou utiliser sa valeur
             const matchingBadge = sortedBadges.find(b => b.toLowerCase() === tagParam.toLowerCase());
             currentTag = matchingBadge || tagParam;
         }
@@ -308,7 +275,6 @@ document.addEventListener('DOMContentLoaded', () => {
         applyFilters();
     };
 
-    // Navigation retour/avant du navigateur
     window.addEventListener('popstate', (e) => {
         if (e.state) {
             currentTag = e.state.tag || 'all';
@@ -320,6 +286,5 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Exécution initiale
     parseInitialUrlParams();
 });

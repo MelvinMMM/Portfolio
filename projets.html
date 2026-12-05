@@ -20,17 +20,17 @@
     <header class="site-header" role="banner">
         <div class="container header-inner">
             <a class="brand" href="index.html">
-                <img src="img/logo.png" alt="Logo de Melvin Mateta" class="brand-logo">
+                <img src="img/logo.png" alt="" aria-hidden="true" class="brand-logo">
                 <span class="brand-name">Melvin Mateta</span>
             </a>
-            <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+            <button type="button" class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
             <nav class="nav" id="main-nav" aria-label="Navigation principale">
-                <a class="nav-link" href="projets.html">Projets</a>
-                <a class="nav-link" href="apropos.html">A propos</a>
+                <a class="nav-link active" href="projets.html" aria-current="page">Projets</a>
+                <a class="nav-link" href="apropos.html">À propos</a>
             </nav>
         </div>
     </header>
@@ -44,11 +44,11 @@
                     <p class="page-subtitle">Explorez mes réalisations logicielles, découvrez les technologies employées ou filtrez par mot-clé.</p>
                 </div>
 
-                <div class="search-bar-container">
+                <div class="search-bar-container" role="search">
                     <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-                    <label for="project-search" class="sr-only">Rechercher un projet</label>
-                    <input type="text" id="project-search" class="search-input" placeholder="Rechercher un projet, un mot-clé (ex: React, Python, Jeu...)" aria-label="Rechercher un projet par titre ou technologie">
-                    <button id="clear-search" class="clear-search-btn" aria-label="Effacer la recherche" style="display: none;">
+                    <label for="project-search" class="sr-only">Rechercher un projet par titre ou technologie</label>
+                    <input type="text" id="project-search" class="search-input" placeholder="Rechercher un projet, un mot-clé (ex: React, Python, Jeu...)">
+                    <button type="button" id="clear-search" class="clear-search-btn is-hidden" aria-label="Effacer la recherche">
                         <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -56,23 +56,22 @@
                 <div class="filter-tags-container">
                     <div class="filter-tags-label"><i class="fa-solid fa-filter" aria-hidden="true"></i> Filtrer par technologie :</div>
                     <div class="filter-tags" id="filter-tags">
-                        <!-- Généré dynamiquement par js/filter-projects.js -->
                     </div>
                 </div>
 
                 <div class="filter-status" id="filter-status" aria-live="polite">
                     <span id="results-count" class="results-count">Chargement des projets...</span>
-                    <button id="reset-filters" class="reset-filters-btn" style="display: none;">
+                    <button type="button" id="reset-filters" class="reset-filters-btn is-hidden">
                         <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Réinitialiser les filtres
                     </button>
                 </div>
             </section>
 
-            <div id="no-results" class="no-results" style="display: none;" role="status">
+            <div id="no-results" class="no-results is-hidden" role="status">
                 <div class="no-results-icon" aria-hidden="true">🔍</div>
                 <h2>Aucun projet trouvé</h2>
                 <p>Aucun projet ne correspond à vos critères actuels de recherche ou de filtre.</p>
-                <button class="btn btn-reset-search" id="empty-state-reset">Afficher tous les projets</button>
+                <button type="button" class="btn btn-reset-search" id="empty-state-reset">Afficher tous les projets</button>
             </div>
 
             <div class="category-block" data-category="web">
@@ -83,13 +82,13 @@
                         <div class="card-body">
                             <h3 class="card-title">Mixology Master <span class="version-badge">v2.0.0</span></h3>
                             <div class="badges">
-                                <span class="badge">JavaScript</span>
-                                <span class="badge">HTML5 / CSS3</span>
-                                <span class="badge">Web Audio API</span>
-                                <span class="badge">Python</span>
+                                <button type="button" class="badge">JavaScript</button>
+                                <button type="button" class="badge">HTML5 / CSS3</button>
+                                <button type="button" class="badge">Web Audio API</button>
+                                <button type="button" class="badge">Python</button>
                             </div>
                             <p class="card-text">Application web interactive d'apprentissage et révision basée sur le Référentiel Officiel des cocktails : 9 modules, 141 questions et calculateur TAV.</p>
-                            <a href="detail/detailmixology.html" class="btn">Voir plus</a>
+                            <a href="detail/detailmixology.html" class="btn">Voir plus<span class="sr-only"> sur Mixology Master</span></a>
                         </div>
                     </div>
 
@@ -98,14 +97,14 @@
                         <div class="card-body">
                             <h3 class="card-title">ToitMoi <span class="version-badge">v0.1.0</span></h3>
                             <div class="badges">
-                                <span class="badge">React</span>
-                                <span class="badge">TypeScript</span>
-                                <span class="badge">Framer Motion</span>
-                                <span class="badge">Tailwind CSS</span>
-                                <span class="badge">Docker</span>
+                                <button type="button" class="badge">React</button>
+                                <button type="button" class="badge">TypeScript</button>
+                                <button type="button" class="badge">Framer Motion</button>
+                                <button type="button" class="badge">Tailwind CSS</button>
+                                <button type="button" class="badge">Docker</button>
                             </div>
                             <p class="card-text">Application web Mobile-First révolutionnant la recherche immobilière : deck de swipe 60fps, double match, messagerie et dossier locataire qualifié.</p>
-                            <a href="detail/detailtoitmoi.html" class="btn">Voir plus</a>
+                            <a href="detail/detailtoitmoi.html" class="btn">Voir plus<span class="sr-only"> sur ToitMoi</span></a>
                         </div>
                     </div>
 
@@ -114,13 +113,13 @@
                         <div class="card-body">
                             <h3 class="card-title">ChicBook <span class="version-badge">v1.0.0</span></h3>
                             <div class="badges">
-                                <span class="badge">HTML5 / CSS3</span>
-                                <span class="badge">JavaScript</span>
-                                <span class="badge">PHP</span>
-                                <span class="badge">Tailwind CSS</span>
+                                <button type="button" class="badge">HTML5 / CSS3</button>
+                                <button type="button" class="badge">JavaScript</button>
+                                <button type="button" class="badge">PHP</button>
+                                <button type="button" class="badge">Tailwind CSS</button>
                             </div>
                             <p class="card-text">Job board conçu exclusivement pour connecter les professionnels du recrutement et les artistes. Développé en équipe de stage sur 2 mois.</p>
-                            <a href="detail/detailchicbook.html" class="btn">Voir plus</a>
+                            <a href="detail/detailchicbook.html" class="btn">Voir plus<span class="sr-only"> sur ChicBook</span></a>
                         </div>
                     </div>
 
@@ -129,13 +128,13 @@
                         <div class="card-body">
                             <h3 class="card-title">Event-Horizon <span class="version-badge">v1.0.0</span></h3>
                             <div class="badges">
-                                <span class="badge">JavaScript</span>
-                                <span class="badge">Three.js</span>
-                                <span class="badge">Globe.gl</span>
-                                <span class="badge">Tailwind CSS</span>
+                                <button type="button" class="badge">JavaScript</button>
+                                <button type="button" class="badge">Three.js</button>
+                                <button type="button" class="badge">Globe.gl</button>
+                                <button type="button" class="badge">Tailwind CSS</button>
                             </div>
                             <p class="card-text">Globe 3D interactif visualisant les incidents mondiaux en temps réel via les API NASA/USGS. Traduction i18n multilingue.</p>
-                            <a href="detail/detaileventhorizon.html" class="btn">Voir plus</a>
+                            <a href="detail/detaileventhorizon.html" class="btn">Voir plus<span class="sr-only"> sur Event-Horizon</span></a>
                         </div>
                     </div>
 
@@ -144,12 +143,12 @@
                         <div class="card-body">
                             <h3 class="card-title">Portfolio Wordpress <span class="version-badge">v1.0.0</span></h3>
                             <div class="badges">
-                                <span class="badge">WordPress</span>
-                                <span class="badge">Divi</span>
+                                <button type="button" class="badge">WordPress</button>
+                                <button type="button" class="badge">Divi</button>
                             </div>
                             <p class="card-text">Portfolio professionnel conçu avec WordPress et le thème Divi, intégrant
                                 des fonctionnalités de personnalisation avancée et une interface utilisateur intuitive.</p>
-                            <a href="detail/detailportfolio.html" class="btn">Voir plus</a>
+                            <a href="detail/detailportfolio.html" class="btn">Voir plus<span class="sr-only"> sur Portfolio Wordpress</span></a>
                         </div>
                     </div>
 
@@ -158,13 +157,13 @@
                         <div class="card-body">
                             <h3 class="card-title">Calculatrice <span class="version-badge">v0.1.0</span></h3>
                             <div class="badges">
-                                <span class="badge">HTML5 / CSS3</span>
-                                <span class="badge">Bootstrap</span>
-                                <span class="badge">React</span>
+                                <button type="button" class="badge">HTML5 / CSS3</button>
+                                <button type="button" class="badge">Bootstrap</button>
+                                <button type="button" class="badge">React</button>
                             </div>
                             <p class="card-text">Calculatrice interactive développée, alliant l'ergonomie fidèle des modèles
                                 Casio à une logique de calcul robuste.</p>
-                            <a href="detail/detailcalculatrice.html" class="btn">Voir plus</a>
+                            <a href="detail/detailcalculatrice.html" class="btn">Voir plus<span class="sr-only"> sur Calculatrice</span></a>
                         </div>
                     </div>
 
@@ -173,11 +172,11 @@
                         <div class="card-body">
                             <h3 class="card-title">Pokédex <span class="version-badge">v1.0.0</span></h3>
                             <div class="badges">
-                                <span class="badge">Figma</span>
+                                <button type="button" class="badge">Figma</button>
                             </div>
                             <p class="card-text">Interface UX/UI interactive conçue sur Figma pour centraliser les données
                                 Pokémon : statistiques détaillées, évolutions et gestion des captures en temps réel.</p>
-                            <a href="detail/detailpokedex.html" class="btn">Voir plus</a>
+                            <a href="detail/detailpokedex.html" class="btn">Voir plus<span class="sr-only"> sur Pokédex</span></a>
                         </div>
                     </div>
 
@@ -186,13 +185,13 @@
                         <div class="card-body">
                             <h3 class="card-title">Générateur de maquette <span class="version-badge">v0.1.0</span></h3>
                             <div class="badges">
-                                <span class="badge">HTML5 / CSS3</span>
-                                <span class="badge">Bootstrap</span>
-                                <span class="badge">JavaScript</span>
+                                <button type="button" class="badge">HTML5 / CSS3</button>
+                                <button type="button" class="badge">Bootstrap</button>
+                                <button type="button" class="badge">JavaScript</button>
                             </div>
                             <p class="card-text">Outil de prototypage dynamique permettant de concevoir des maquettes web
                                 via un système de glisser-déposer.</p>
-                            <a href="detail/detailmaquette.html" class="btn">Voir plus</a>
+                            <a href="detail/detailmaquette.html" class="btn">Voir plus<span class="sr-only"> sur Générateur de maquette</span></a>
                         </div>
                     </div>
                 </div>
@@ -206,14 +205,14 @@
                         <div class="card-body">
                             <h3 class="card-title">Outil de prospection pour un freelancer <span class="version-badge">v1.0.0</span></h3>
                             <div class="badges">
-                                <span class="badge">Airtable</span>
-                                <span class="badge">Zapier</span>
-                                <span class="badge">Framer</span>
+                                <button type="button" class="badge">Airtable</button>
+                                <button type="button" class="badge">Zapier</button>
+                                <button type="button" class="badge">Framer</button>
                             </div>
                             <p class="card-text">Application de gestion de la prospection commerciale, intégrant des
                                 automatisations pour le suivi des leads et l'organisation des campagnes de contact.
                             </p>
-                            <a href="detail/detailprospection.html" class="btn">Voir plus</a>
+                            <a href="detail/detailprospection.html" class="btn">Voir plus<span class="sr-only"> sur Outil de prospection pour un freelancer</span></a>
                         </div>
                     </div>
                 </div>
@@ -225,13 +224,13 @@
                     <div class="card">
                         <img src="img/sodio/parametre.png" class="card-img-top" alt="Aperçu du tableau de bord de Sodio (Sonic-Audio)">
                         <div class="card-body">
-                            <h3 class="card-title">Sodio (Sonic-Audio) <span class="version-badge">v1.0.0</span></h3>
+                            <h3 class="card-title">Sodio (Sonic-Audio) <span class="version-badge">v2.0.0</span></h3>
                             <div class="badges">
-                                <span class="badge">Python</span>
-                                <span class="badge">IA Générative</span>
+                                <button type="button" class="badge">Python</button>
+                                <button type="button" class="badge">IA Générative</button>
                             </div>
-                            <p class="card-text">Micro-agent de dictée vocale souverain propulsé par Gemini Flash-Lite multimodal : capture in-memory, Sonic-Toggle F4 et injection instantanée en &lt; 1,2s.</p>
-                            <a href="detail/detailsodio.html" class="btn">Voir plus</a>
+                            <p class="card-text">Application Windows de dictée vocale STT à double moteur IA : Local Whisper sur GPU NVIDIA CUDA (&lt; 0,3 s, 100 % hors-ligne) et Google Gemini (choix du modèle).</p>
+                            <a href="detail/detailsodio.html" class="btn">Voir plus<span class="sr-only"> sur Sodio (Sonic-Audio)</span></a>
                         </div>
                     </div>
 
@@ -240,12 +239,12 @@
                         <div class="card-body">
                             <h3 class="card-title">La Légende d'El Agatha <span class="version-badge">v1.0.0</span></h3>
                             <div class="badges">
-                                <span class="badge">JavaScript</span>
-                                <span class="badge">HTML5 Canvas</span>
-                                <span class="badge">LMMS</span>
+                                <button type="button" class="badge">JavaScript</button>
+                                <button type="button" class="badge">HTML5 Canvas</button>
+                                <button type="button" class="badge">LMMS</button>
                             </div>
                             <p class="card-text">Jeu rétro 2D en Pixel Art alliant action arcade, QCM et combat RPG au tour par tour. Architecture modulaire et moteur audio dédié.</p>
-                            <a href="detail/detailelagatha.html" class="btn">Voir plus</a>
+                            <a href="detail/detailelagatha.html" class="btn">Voir plus<span class="sr-only"> sur La Légende d'El Agatha</span></a>
                         </div>
                     </div>
 
@@ -254,13 +253,13 @@
                         <div class="card-body">
                             <h3 class="card-title">Arbitrage Travail-Région <span class="version-badge">v0.1.0</span></h3>
                             <div class="badges">
-                                <span class="badge">Python</span>
-                                <span class="badge">Streamlit</span>
-                                <span class="badge">Pandas</span>
-                                <span class="badge">Data Science</span>
+                                <button type="button" class="badge">Python</button>
+                                <button type="button" class="badge">Streamlit</button>
+                                <button type="button" class="badge">Pandas</button>
+                                <button type="button" class="badge">Data Science</button>
                             </div>
                             <p class="card-text">Application d'aide à la décision pour le télétravail basée sur un algorithme de scoring du stress réseau de transports SNCF/RATP.</p>
-                            <a href="detail/detailarbitrage.html" class="btn">Voir plus</a>
+                            <a href="detail/detailarbitrage.html" class="btn">Voir plus<span class="sr-only"> sur Arbitrage Travail-Région</span></a>
                         </div>
                     </div>
 
@@ -269,13 +268,13 @@
                         <div class="card-body">
                             <h3 class="card-title">Soundtrack - The Chronicles of The Abyss <span class="version-badge">v1.0.0</span></h3>
                             <div class="badges">
-                                <span class="badge">LMMS</span>
-                                <span class="badge">IA Générative</span>
+                                <button type="button" class="badge">LMMS</button>
+                                <button type="button" class="badge">IA Générative</button>
                             </div>
                             <p class="card-text">Bande originale complète composée de 22 thèmes immersifs, conçue pour
                                 rythmer l’exploration et les combats épiques d’un univers de jeu vidéo fictif.
                             </p>
-                            <a href="detail/detailtcta.html" class="btn">Voir plus</a>
+                            <a href="detail/detailtcta.html" class="btn">Voir plus<span class="sr-only"> sur Soundtrack - The Chronicles of The Abyss</span></a>
                         </div>
                     </div>
                 </div>
@@ -318,6 +317,9 @@
                     </svg>
                 </a>
             </div>
+            <nav class="footer-links" aria-label="Liens de pied de page">
+                <a href="plan-du-site.html">Plan du site</a>
+            </nav>
             <p>© 2026 Melvin Mateta — Portfolio</p>
         </div>
     </footer>

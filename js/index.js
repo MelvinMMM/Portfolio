@@ -1,9 +1,8 @@
 (function () {
   const switchBtn = document.getElementById('mode-switch');
-  const musicToggleBtn = document.getElementById('music-toggle'); // <--- AJOUT
+  const musicToggleBtn = document.getElementById('music-toggle');
   const body = document.body;
-  
-  // On sélectionne l'image du portrait, le logo et le favicon
+
   const portrait = document.querySelector('.portrait');
   const brandLogo = document.querySelector('.brand-logo');
   const favicon = document.querySelector('link[rel="icon"]');
@@ -16,37 +15,49 @@
 
   const ringSound = new Audio('music/ring_sound.mp3');
 
-  sonicMusic.volume = 0.15;    // Volume réduit par défaut de 0.7 à 0.15
-  ringSound.volume = 0.1;      
+  sonicMusic.volume = 0.15;
+  ringSound.volume = 0.1;
 
-  let isMuted = false; // <--- AJOUT
+  let isMuted = false;
+
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderMusicButton(muted) {
+    if (muted) {
+      musicToggleBtn.innerHTML = '<span aria-hidden="true">🔇</span>';
+      musicToggleBtn.setAttribute('aria-label', 'Activer la musique');
+      musicToggleBtn.setAttribute('title', 'Activer la musique');
+      musicToggleBtn.setAttribute('aria-pressed', 'false');
+    } else {
+      musicToggleBtn.innerHTML = '<span aria-hidden="true">🔊</span>';
+      musicToggleBtn.setAttribute('aria-label', 'Couper la musique');
+      musicToggleBtn.setAttribute('title', 'Couper la musique');
+      musicToggleBtn.setAttribute('aria-pressed', 'true');
+    }
+  }
 
   musicToggleBtn.addEventListener('click', () => {
     isMuted = !isMuted;
     if (isMuted) {
       sonicMusic.volume = 0;
-      musicToggleBtn.textContent = '🔇';
-      musicToggleBtn.setAttribute('aria-label', 'Activer la musique');
+      sonicMusic.pause();
     } else {
       sonicMusic.volume = 0.15;
-      musicToggleBtn.textContent = '🔊';
-      musicToggleBtn.setAttribute('aria-label', 'Couper la musique');
+      sonicMusic.play().catch(() => { });
     }
+    renderMusicButton(isMuted);
   });
-
-  function resetMusic() {
-    isMuted = false;
-    sonicMusic.volume = 0.15;
-    musicToggleBtn.textContent = '🔊';
-    musicToggleBtn.setAttribute('aria-label', 'Couper la musique');
-  }
 
   let ringInterval = null;
   const ringImages = ['img/sonic/ring1.png', 'img/sonic/ring2.png', 'img/sonic/ring3.gif', 'img/sonic/ring4.gif', 'img/sonic/ring5.gif'];
 
   function spawnRing() {
+    if (prefersReducedMotion()) return;
     const ring = document.createElement('img');
     ring.src = ringImages[Math.floor(Math.random() * ringImages.length)];
+    ring.alt = '';
+    ring.setAttribute('aria-hidden', 'true');
     ring.classList.add('falling-ring');
     ring.style.left = Math.random() * 100 + 'vw';
     ring.style.transform = `rotate(${Math.random() * 360}deg)`;
@@ -57,6 +68,7 @@
   }
 
   function startRings() {
+    if (prefersReducedMotion()) return;
     if (!ringInterval) {
       ringInterval = setInterval(spawnRing, 250);
     }
@@ -74,58 +86,65 @@
     setTimeout(() => body.classList.remove(TRANSITION_CLASS), 600);
   }
 
-  function setMode(mode, save = true) {
+  function setMode(mode, save = true, userInitiated = false) {
     enableTransition();
 
     if (mode === 'sonic') {
       body.classList.add('sonic-mode');
 
-      if(portrait) {
+      if (portrait) {
         portrait.src = 'img/sonic/sonic.png';
-        portrait.alt = 'Sonic illustration';
+        portrait.alt = '';
       }
 
-      if(brandLogo) {
+      if (brandLogo) {
         brandLogo.src = 'img/sonic/logo-sonic.png';
-        brandLogo.alt = 'Sonic Logo';
+        brandLogo.alt = '';
       }
 
-      if(favicon) {
+      if (favicon) {
         favicon.href = 'img/sonic/logo-sonic.png';
       }
 
-      switchBtn.innerHTML = '💻 Mode Tech';
+      switchBtn.innerHTML = '<span aria-hidden="true">💻</span> Mode Tech';
       switchBtn.setAttribute('aria-pressed', 'true');
 
-      // Afficher le bouton de contrôle de musique et réinitialiser son état
       musicToggleBtn.classList.remove('hidden');
-      resetMusic();
 
-      ringSound.play();
-      sonicMusic.play().catch(() => { });
+      if (userInitiated) {
+        isMuted = false;
+        sonicMusic.volume = 0.15;
+        renderMusicButton(false);
+        ringSound.play().catch(() => { });
+        sonicMusic.play().catch(() => { });
+      } else {
+        isMuted = true;
+        sonicMusic.pause();
+        renderMusicButton(true);
+      }
+
       startRings();
 
     } else {
       body.classList.remove('sonic-mode');
 
-      if(portrait) {
+      if (portrait) {
         portrait.src = 'img/melvin_portrait.png';
-        portrait.alt = 'Melvin illustration';
+        portrait.alt = '';
       }
 
-      if(brandLogo) {
+      if (brandLogo) {
         brandLogo.src = 'img/logo.png';
-        brandLogo.alt = 'Logo';
+        brandLogo.alt = '';
       }
 
-      if(favicon) {
-        favicon.href = 'img/logo.png';
+      if (favicon) {
+        favicon.href = 'favicon.png';
       }
 
-      switchBtn.innerHTML = '<img src="img/sonic/sonic-icon.svg" alt="" class="btn-sonic-icon"> Mode Sonic';
+      switchBtn.innerHTML = '<img src="img/sonic/sonic-icon.svg" alt="" aria-hidden="true" class="btn-sonic-icon"> Mode Sonic';
       switchBtn.setAttribute('aria-pressed', 'false');
 
-      // Cacher le bouton de contrôle de musique
       musicToggleBtn.classList.add('hidden');
 
       sonicMusic.pause();
@@ -139,10 +158,10 @@
   switchBtn.addEventListener('click', () => {
     const current = localStorage.getItem(THEME_KEY) || 'tech';
     const next = current === 'tech' ? 'sonic' : 'tech';
-    setMode(next);
+    setMode(next, true, true);
   });
 
   const saved = localStorage.getItem(THEME_KEY) || 'tech';
-  setMode(saved, false);
+  setMode(saved, false, false);
 
 })();

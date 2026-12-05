@@ -25,11 +25,6 @@ a:hover {
     color : var(--accent);
 }
 
-.sonicapropos{
-    width: 50%;
-    margin-right: 15%;
-}
-
 .game-container {
     position: relative;
     width: 99%;
@@ -81,15 +76,14 @@ a:hover {
 
 #close-modal {
     background: var(--accent);
+    color: var(--text-dark);
     border: none;
     padding: 8px 16px;
     margin-top: 10px;
     cursor: pointer;
     font-weight: bold;
     border-radius: 4px;
-
 }
-/* --- Styles Pixel-Perfect de l'index --- */
 
 .container {
     width: 100%;
@@ -111,8 +105,8 @@ a:hover {
 
 .sections {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
-    gap: 24px;           
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
     width: 100%;
     max-width: 1100px;
     margin-top: 48px;
@@ -132,11 +126,10 @@ a:hover {
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.card h3,
-.card h4 {
+.card h3 {
     margin: 0 0 12px;
     color: var(--text-main);
-    font-size: 2rem;       
+    font-size: 2rem;
     font-family: Orbitron, sans-serif;
 }
 
@@ -158,7 +151,7 @@ a:hover {
         font-size: 14px;
         padding: 15px;
     }
-    
+
     .controls-hint {
         display: none;
     }
@@ -169,7 +162,6 @@ a:hover {
     }
 }
 
-/* Nouvelles classes pour la section À propos textuelle */
 .about-hero {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -202,8 +194,7 @@ a:hover {
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.about-hero-right h2,
-.about-hero-right h3 {
+.about-hero-right h2 {
   font-family: Orbitron, sans-serif;
   color: var(--accent);
   margin-top: 0;
@@ -239,7 +230,6 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Section Toggle du Jeu */
 .game-toggle-section {
   text-align: center;
   margin-top: 64px;
@@ -247,8 +237,7 @@ a:hover {
   max-width: 1100px;
 }
 
-.game-toggle-section h2,
-.game-toggle-section h3 {
+.game-toggle-section h2 {
   font-family: Orbitron, sans-serif;
   color: var(--text-pure);
   font-size: 1.5rem;
@@ -261,7 +250,6 @@ a:hover {
   margin-bottom: 24px;
 }
 
-/* Bouton Sourdine Flottant dans le Jeu */
 .game-music-toggle {
   position: absolute;
   top: 15px;
@@ -287,7 +275,6 @@ a:hover {
   transform: scale(1.05);
 }
 
-/* Force l'état masqué absolu si hidden est présent */
 .game-container.hidden {
   display: none !important;
 }

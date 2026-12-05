@@ -11,13 +11,12 @@ playerImage.src = 'img/logo.png';
 
 const bgMusic = new Audio('music/game-music.mp3');
 bgMusic.loop = true;
-bgMusic.volume = 0.15; // Réduction du volume par défaut
+bgMusic.volume = 0.15;
 
 const sfxOpen = new Audio('music/open-sound.mp3');
 const sfxClose = new Audio('music/close-sound.mp3');
 const sfxSecret = new Audio('music/open-sound.mp3');
 
-// Gestion de la sourdine du jeu
 const gameMusicToggle = document.getElementById('game-music-toggle');
 let gameMuted = false;
 
@@ -30,15 +29,17 @@ if (gameMusicToggle) {
             sfxOpen.volume = 0;
             sfxClose.volume = 0;
             sfxSecret.volume = 0;
-            gameMusicToggle.textContent = '🔇';
+            gameMusicToggle.innerHTML = '<span aria-hidden="true">🔇</span>';
             gameMusicToggle.setAttribute('aria-label', 'Activer la musique du jeu');
+            gameMusicToggle.setAttribute('aria-pressed', 'false');
         } else {
             bgMusic.volume = 0.15;
             sfxOpen.volume = 1.0;
             sfxClose.volume = 1.0;
             sfxSecret.volume = 1.0;
-            gameMusicToggle.textContent = '🔊';
+            gameMusicToggle.innerHTML = '<span aria-hidden="true">🔊</span>';
             gameMusicToggle.setAttribute('aria-label', 'Couper la musique du jeu');
+            gameMusicToggle.setAttribute('aria-pressed', 'true');
         }
     });
 }
@@ -64,7 +65,7 @@ const zones = [
         type: 'info',
         color: '#ffcc00',
         title: "Dev Web",
-        desc: "Étudiant en 2ème année à DECODE Paris. HTML, CSS, JS, PHP, Bootstrap, React.js, Symfony & Wordpress.",
+        desc: "Étudiant en 3ème année à DECODE Paris. HTML, CSS, JS, PHP, Bootstrap, React.js, Symfony & Wordpress.",
         visited: false
     },
     {
@@ -110,12 +111,12 @@ const zones = [
 
 let isModalOpen = false;
 let musicStarted = false;
+let animationFrameId = null;
 
 function resizeGame() {
     canvas.width = gameContainer.clientWidth;
     canvas.height = gameContainer.clientHeight;
 
-    const pad = 20;
     const boxSize = 50;
 
     player.x = (canvas.width / 2) - (player.w / 2);
@@ -142,8 +143,11 @@ function resizeGame() {
     zones[5].w = boxSize; zones[5].h = boxSize;
 }
 
-window.addEventListener('resize', resizeGame);
-resizeGame();
+window.addEventListener('resize', () => {
+    if (gameContainer && !gameContainer.classList.contains('hidden')) {
+        resizeGame();
+    }
+});
 
 const input = { active: false, x: 0, y: 0 };
 
@@ -199,6 +203,9 @@ document.addEventListener('keydown', (e) => {
         if (e.code === 'Space' || e.code === 'Escape' || e.key === 'Escape') {
             e.preventDefault();
             closeModal();
+        } else if (e.key === 'Tab') {
+            e.preventDefault();
+            if (closeBtn) closeBtn.focus();
         }
         return;
     }
@@ -218,20 +225,19 @@ function openModal(zone) {
     input.active = false;
     player.dx = 0; player.dy = 0;
     zone.visited = true;
-    sfxOpen.currentTime = 0; sfxOpen.play();
+    sfxOpen.currentTime = 0; sfxOpen.play().catch(() => { });
     modalTitle.textContent = zone.title;
     modalDesc.textContent = zone.desc;
     modal.classList.remove('hidden');
-    // Déplacer le focus vers le bouton de fermeture pour accessibilité clavier
     setTimeout(() => {
         if (closeBtn) closeBtn.focus();
     }, 50);
 }
 
 function openLink(zone) {
-    sfxSecret.currentTime = 0; sfxSecret.play();
+    sfxSecret.currentTime = 0; sfxSecret.play().catch(() => { });
 
-    window.open(zone.url, '_blank');
+    window.open(zone.url, '_blank', 'noopener,noreferrer');
 
     player.x = (canvas.width / 2) - (player.w / 2);
     player.y = (canvas.height / 2) - (player.h / 2);
@@ -240,12 +246,11 @@ function openLink(zone) {
 }
 
 function closeModal() {
-    sfxClose.currentTime = 0; sfxClose.play();
+    sfxClose.currentTime = 0; sfxClose.play().catch(() => { });
     isModalOpen = false;
     modal.classList.add('hidden');
     player.x = (canvas.width / 2) - (player.w / 2);
     player.y = (canvas.height / 2) - (player.h / 2);
-    // Renvoyer le focus au canvas
     if (canvas) canvas.focus();
 }
 
@@ -339,11 +344,23 @@ function update() {
         }
     });
 
-    requestAnimationFrame(update);
+    animationFrameId = requestAnimationFrame(update);
+}
+
+function startLoop() {
+    if (animationFrameId === null) {
+        animationFrameId = requestAnimationFrame(update);
+    }
+}
+
+function stopLoop() {
+    if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+    }
 }
 
 window.addEventListener('keydown', function(e) {
-    // Empêche le défilement UNIQUEMENT si le jeu est visible et que le joueur interagit avec le canvas
     if (gameContainer && !gameContainer.classList.contains('hidden') && (document.activeElement === canvas || isModalOpen)) {
         const keysToBlock = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
         if (keysToBlock.includes(e.code) || keysToBlock.includes(e.key)) {
@@ -352,9 +369,6 @@ window.addEventListener('keydown', function(e) {
     }
 }, false);
 
-update();
-
-// Gestion de l'affichage/masquage du jeu
 const toggleGameBtn = document.getElementById('toggle-game-btn');
 const gameSectionContainer = document.querySelector('.game-container');
 
@@ -362,17 +376,19 @@ if (toggleGameBtn && gameSectionContainer) {
     toggleGameBtn.addEventListener('click', () => {
         const isHidden = gameSectionContainer.classList.toggle('hidden');
         if (isHidden) {
-            toggleGameBtn.textContent = '🎮 Lancer la version interactive';
+            toggleGameBtn.innerHTML = '<span aria-hidden="true">🎮</span> Lancer la version interactive';
             toggleGameBtn.setAttribute('aria-expanded', 'false');
+            stopLoop();
             if (musicStarted) {
                 bgMusic.pause();
                 bgMusic.currentTime = 0;
                 musicStarted = false;
             }
         } else {
-            toggleGameBtn.textContent = '🎮 Cacher la version interactive';
+            toggleGameBtn.innerHTML = '<span aria-hidden="true">🎮</span> Cacher la version interactive';
             toggleGameBtn.setAttribute('aria-expanded', 'true');
             resizeGame();
+            startLoop();
             setTimeout(() => {
                 gameSectionContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 if (canvas) canvas.focus();
@@ -380,4 +396,3 @@ if (toggleGameBtn && gameSectionContainer) {
         }
     });
 }
-

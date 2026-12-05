@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!scrollContainer || !nextBtn || !prevBtn) return;
 
-    // Rendre le carrousel focusable au clavier avec support des flèches directionnelles
     if (!scrollContainer.hasAttribute('tabindex')) {
         scrollContainer.setAttribute('tabindex', '0');
         scrollContainer.setAttribute('role', 'region');
@@ -36,7 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
         scrollContainer.scrollBy({ left: -getCardWidth(), behavior: 'smooth' });
     });
 
-    // Support du défilement au clavier via les flèches gauche/droite sur le conteneur
     scrollContainer.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') {
             e.preventDefault();
@@ -50,6 +48,5 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollContainer.addEventListener('scroll', updateArrowButtons);
     window.addEventListener('resize', updateArrowButtons);
 
-    // Initialisation immédiate de l'état disabled
     updateArrowButtons();
 });
