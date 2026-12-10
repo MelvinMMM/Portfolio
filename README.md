@@ -15,7 +15,7 @@
 
 Cette version **3.2.0** intègre le projet **Sodio (Sonic-Audio) v2.0.0**, renforce la conformité **RGAA 4.1 (Niveaux A + AA)** sur l'ensemble des pages (y compris le Mode Sonic et les démos) et assainit intégralement la base de code :
 
-- **Ajout & Refonte de [Sodio (Sonic-Audio) v2.0.0](detail/detailsodio.html)** : Fiche complète dédiée à l'application Windows de dictée vocale STT à double moteur IA (**Whisper Local GPU NVIDIA CUDA < 0,3 s** + **Google Gemini multi-modèles**), intégrée dans l'accueil, le catalogue `projets.html` et tous les carrousels de projets connexes.
+- **Ajout & Refonte de [Sodio (Sonic-Audio) v2.1.0](detail/detailsodio.html)** : Fiche complète dédiée à l'application Windows de dictée vocale STT V2 (**Whisper Local GPU NVIDIA CUDA < 0,3 s** + **Google Gemini multi-modèles**, refonte UI lissée, fenêtres natives sans terminal et pilule HUD dynamique Win32 réactive à la voix), intégrée dans l'accueil, le catalogue `projets.html` et tous les carrousels de projets connexes.
 - **Refonte complète des Contrastes RGAA 3.2 & 3.3 (Modes Tech & Sonic)** :
   - Vérification mathématique de tous les couples texte/fond (**≥ 4,5:1**) et composants d'interface / bordures / focus (**≥ 3:1**).
   - Ajustement du dégradé **Mode Sonic**, ajout d'un voile de lisibilité sur les cartes GIF au survol et contour `:focus-visible` à fort contraste sur bleu comme sur or.

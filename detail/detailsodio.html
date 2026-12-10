@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projet - Sodio (Sonic-Audio)</title>
-    <meta name="description" content="Sodio (Sonic-Audio) — Application Windows de dictée vocale STT ultra-rapide propulsée par Whisper Local GPU CUDA et Google Gemini (choix du modèle).">
+    <meta name="description" content="Sodio (Sonic-Audio) v2.1.0 — Application Windows de dictée vocale STT ultra-rapide (Whisper Local GPU CUDA & Google Gemini), interface lissée et pilule HUD dynamique Win32.">
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/detailprojets.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -36,11 +36,11 @@
 
     <main class="container page" id="main-content" tabindex="-1">
         <section class="project-header">
-            <h1>Sodio (Sonic-Audio) <span class="version-badge">v2.0.0</span></h1>
+            <h1>Sodio (Sonic-Audio) <span class="version-badge">v2.1.0</span></h1>
             <div class="info1">
                 <div class="mise_en_forme">
                     <p><strong>Compétences</strong></p>
-                    <p>Python, IA Générative,<br>Whisper CUDA, Audio STT</p>
+                    <p>Python, IA Générative,<br>Whisper CUDA, Win32 API &amp; UI</p>
                 </div>
                 <div class="mise_en_forme">
                     <p><strong>Équipe</strong></p>
@@ -48,12 +48,12 @@
                 </div>
                 <div class="mise_en_forme">
                     <p><strong>Date</strong></p>
-                    <p>Octobre – Novembre 2026</p>
+                    <p>Octobre – Décembre 2026</p>
                 </div>
             </div>
 
             <div class="project-image-full">
-                <img src="../img/sodio/parametre.png" alt="Interface générale de Sodio (Sonic-Audio) avec sélection du microphone, raccourci global F4 et réglages du HUD">
+                <img src="../img/sodio/parametre.png" alt="Interface lissée V2 de Sodio (Sonic-Audio) avec sélection du microphone, raccourci global et interrupteurs du HUD">
             </div>
         </section>
 
@@ -64,7 +64,19 @@
                     <strong>Sodio (Sonic-Audio)</strong> est une application Windows de dictée vocale (<em>Speech-to-Text</em>) conçue en <strong>Python</strong> pour capturer la parole et injecter instantanément le texte retranscrit et ponctué à la position du curseur, dans n'importe quel logiciel (éditeur de code, terminal, navigateur, Discord ou traitement de texte).
                 </p>
                 <p>
-                    Propulsée par une <strong>architecture hybride à double moteur IA</strong>, la version 2.0 combine un moteur <strong>Local Whisper</strong> accéléré sur GPU NVIDIA CUDA (par défaut, réponse en <strong>moins de 0,3 seconde</strong>, 100 % hors-ligne et sans quota) avec le moteur cloud <strong>Google Gemini</strong> multimodal (sélection libre parmi plusieurs modèles Gemini via clé API Google AI Studio) utilisable à distance ou en secours.
+                    Propulsée par une <strong>architecture hybride à double moteur IA</strong>, la génération <strong>V2 (v2.1.0)</strong> associe un moteur <strong>Local Whisper</strong> accéléré sur GPU NVIDIA CUDA (réponse en <strong>moins de 0,3 seconde</strong>, 100 % hors-ligne et sans quota) au moteur cloud <strong>Google Gemini</strong> multimodal (choix libre du modèle via Google AI Studio), le tout dans une <strong>interface entièrement refondue et lissée</strong> avec une <strong>pilule HUD dynamique transparente</strong> réactive à la voix.
+                </p>
+            </div>
+        </section>
+
+        <section class="project-info">
+            <div class="info2">
+                <h2>Refonte V2 : Interface Lissée, Pilule HUD Win32 &amp; Zéro Terminal</h2>
+                <p>
+                    <strong>Design sur mesure &amp; fluidité native :</strong> Refonte intégrale du tableau de bord avec un kit graphique anti-aliasé (cartes arrondies, boutons à fondu, interrupteurs animés, listes déroulantes arrondies), rendu net sur écrans haute densité (DPI), icônes vectorielles <code>Segoe Fluent Icons</code> et barre de titre sombre native Windows 11. Toutes les actions de la zone de notification (microphone, capture du raccourci clavier, lexique, clé API) ouvrent désormais des <strong>fenêtres rapides dédiées aux couleurs de Sodio</strong> sans jamais afficher de terminal, exécutées dans des processus légers indépendants (<code>pythonw.exe</code>) pour préserver la vitesse de dictée.
+                </p>
+                <p>
+                    <strong>Pilule flottante dynamique transparente :</strong> L'indicateur d'état a été réécrit en fenêtre native <strong>Win32 Layered</strong> (<code>UpdateLayeredWindow</code> <em>per-pixel alpha</em>, click-through, zéro vol de focus) consommant <strong>0 % CPU au repos</strong>. En écoute (<strong>rouge</strong>), 5 barres d'onde réagissent en temps réel au volume du microphone ; en transcription (<strong>jaune/or</strong>), une onde dorée fluide s'anime jusqu'à l'injection du texte.
                 </p>
             </div>
         </section>
@@ -73,10 +85,10 @@
             <div class="info2">
                 <h2>Architecture &amp; Ingénierie Temps Réel</h2>
                 <p>
-                    <strong>Pipeline in-memory &amp; Sonic-Toggle :</strong> Un hook clavier global bas niveau non-bloquant (<code>keyboard</code>, touche <strong>F4</strong> par défaut) déclenche la capture audio directement en mémoire vive à 16 kHz mono via <code>sounddevice</code> sans voler le focus de la fenêtre active. Dès la fin de la dictée, le texte est injecté automatiquement au curseur (<code>pyperclip</code> et simulation clavier).
+                    <strong>Pipeline in-memory &amp; Sonic-Toggle :</strong> Un hook clavier global bas niveau non-bloquant (<code>keyboard</code>, raccourci personnalisable) déclenche la capture audio directement en mémoire vive à 16 kHz mono via <code>sounddevice</code> (avec mesure RMS temps réel du niveau vocal) sans voler le focus de la fenêtre active. Dès la fin de la dictée, le texte est injecté automatiquement au curseur (<code>pyperclip</code> et simulation clavier).
                 </p>
                 <p>
-                    <strong>Optimisation matérielle &amp; Intégration Windows :</strong> Le moteur local s'appuie sur <code>faster-whisper</code> (CTranslate2, CUDA 12, CuDNN en FP16 avec repli automatique CPU INT8) et charge dynamiquement les bibliothèques NVIDIA ainsi qu'un cache modèle en VRAM. L'application tourne silencieusement en arrière-plan sous <code>pythonw.exe</code> avec verrou mono-instance (PID), icône <strong>System Tray</strong> (<code>pystray</code>) et <strong>HUD flottant discret</strong> (rouge en écoute, jaune en transcription).
+                    <strong>Optimisation matérielle &amp; Intégration Windows :</strong> Le moteur local s'appuie sur <code>faster-whisper</code> (CTranslate2, CUDA 12, CuDNN en FP16 avec repli automatique CPU INT8) avec chargement dynamique des DLL NVIDIA et cache modèle en VRAM. L'application tourne silencieusement en arrière-plan sous <code>pythonw.exe</code> avec verrou mono-instance (PID), icône <strong>System Tray</strong> (<code>pystray</code>), rechargement à chaud de la configuration et tests asynchrones.
                 </p>
             </div>
         </section>
